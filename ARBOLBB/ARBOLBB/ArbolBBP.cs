@@ -8,103 +8,94 @@ namespace ARBOLBB
 {
     internal class ArbolBBP
     {
-        private NodoP? primero;
+        private NodoP Primero;
         public ArbolBBP()
         {
-            Raiz = null;
+            Primero = null;
         }
-        private NodoP Raiz { get; set; }
-        public void Agregar(int codigo, string nombre, int ambiguedad)
+        public void Agrega(Empleado empleado)
         {
-            Empleado e = new Empleado(codigo, nombre, ambiguedad);
-            NodoP nuevo = new NodoP(e);
-            NodoP tmp = Raiz;
-            while (tmp != null)
-            {
-                if (nuevo.Valor.Codigo > tmp.Valor.Codigo)
-                {
-                    tmp = tmp.Der;
-                }
-                else if (nuevo.Valor.Codigo < tmp.Valor.Codigo)
-                {
-                    tmp = tmp.Izq;
-                }
-                else
-                {
-                    return;
-                }
-            }
-            tmp = nuevo;
-
-            Console.WriteLine(Raiz);
+            Primero = AgregaRecursivo(Primero, empleado);
         }
-        public void Insertar(int codigo, string nombre, int ambiguedad)
+        private NodoP AgregaRecursivo(NodoP nodo, Empleado empleado)
         {
-            Raiz = InsertarRecursivo(Raiz, codigo, nombre, ambiguedad);
-        }
-        private NodoP InsertarRecursivo(NodoP dato, int codigo, string nombre, int ambiguedad)
-        {
-            if (dato == null)
+            if (nodo==null)
             {
-                Empleado e = new Empleado(codigo, nombre, ambiguedad);
-                return new NodoP(e);
+                return new NodoP (empleado);
             }
-            else if (codigo < dato.Valor.Codigo)
+            if (empleado.Codigo < nodo.Valor.Codigo)
             {
-                dato.Izq = InsertarRecursivo(dato.Izq, codigo, nombre, ambiguedad);
+                nodo.Izq = AgregaRecursivo(nodo.Izq, empleado);
             }
-            else if (codigo > dato.Valor.Codigo)
+            else if(empleado.Codigo>nodo.Valor.Codigo)
             {
-                dato.Der = InsertarRecursivo(dato.Der, codigo, nombre, ambiguedad);
+                nodo.Der = AgregaRecursivo(nodo.Der, empleado);
             }
-            return dato;
+            return nodo;
         }
 
-        private void MuestraInCodigo(NodoP codigo)//I-R-D
+        private void InOrden(NodoP nodo)//I-R-D
         {
-            if (codigo != null)
+            if (nodo != null)
             {
-                MuestraInCodigo(codigo.Izq);//I
-                Console.Write(codigo.Valor + " ");//R
-                MuestraInCodigo(codigo.Der);//D
+                InOrden(nodo.Izq);//I
+                Console.WriteLine(nodo.Valor);//R
+                InOrden(nodo.Der);//D
             }
         }
         public void MuestraInCodigo()
         {
-            MuestraInCodigo(Raiz);
-            Console.WriteLine();
-        }
-        private void MuestraPosAntiguedad(NodoP antiguedad)
-        {
-            if (antiguedad != null)
-            {
-                MuestraInCodigo(antiguedad.Izq);//I
-                MuestraInCodigo(antiguedad.Der);//D
-                Console.Write(antiguedad.Valor + " ");//R
-            }
+            InOrden(Primero);
         }
         public void MuestraPosAntiguedad()
         {
-            MuestraPosAntiguedad(Raiz);
-            Console.WriteLine();
+            PosOrden(Primero);
         }
-        public void MayoresA()
+        private void PosOrden(NodoP nodo)
         {
-            MayoresARec(Raiz);
-        }
-        private int MayoresARec(NodoP antiguedad)
-        {
-            if (antiguedad != null)
+            if (nodo != null)
             {
-                int d = MayoresARec(antiguedad.Der);
-                if (d)
-                {
-                    Console.Write(antiguedad.Valor + " ");
-                }
-                return false;
-                MayoresARec(antiguedad.Izq);
+                PosOrden(nodo.Izq);//I
+                PosOrden(nodo.Der);//D
+                Console.WriteLine(nodo.Valor);//R
             }
-            return true;
+        }
+        
+        public int MayoresA(int antiguedad)
+        {
+            return MayoresARec(Primero, antiguedad);
+        }
+        private int MayoresARec(NodoP nodo, int antiguedad)
+        {
+            if (nodo== null)
+            {
+                return 0;
+            }
+            int cant = 0;
+            if (nodo.Valor.Antiguedad>antiguedad)
+            {
+                cant = 1;
+            }
+            return cant + MayoresARec(nodo.Izq, antiguedad) + MayoresARec(nodo.Der, antiguedad);
+        }
+        public string Penultimo()
+        {
+            if (Primero==null)
+            {
+                return "El árbol está vacío";
+            }
+            if (Primero.Izq==null&&Primero.Der==null)
+            {
+                return "El árbol solo contiene un empleado";
+            }
+            NodoP ant = null;
+            NodoP actual = Primero;
+            while (actual.Der!=null)
+            {
+                ant = actual;
+                actual = actual.Der;
+            }
+            return ant.Valor.ToString();
         }
     }
 }

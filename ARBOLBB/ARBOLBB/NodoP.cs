@@ -17,10 +17,5 @@ namespace ARBOLBB
             Izq = null;
             Der = null;
         }
-        public override string? ToString()
-        {
-            return "${Valor}";
-        }
-
     }
 }

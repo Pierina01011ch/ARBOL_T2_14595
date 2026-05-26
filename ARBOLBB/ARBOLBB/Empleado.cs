@@ -10,17 +10,17 @@ namespace ARBOLBB
     {
         public int Codigo { get; set; }
         public string? Nombre { get; set; }
-        public int Ambiguedad { get; set; }
-        public Empleado(int codigo, string nombre, int ambiguedad)
+        public int Antiguedad { get; set; }
+        public Empleado(int codigo, string nombre, int antiguedad)
         {
-            codigo = Codigo;
-            nombre = Nombre;
-            ambiguedad = Ambiguedad;
+            Codigo = codigo;
+            Nombre = nombre;
+            Antiguedad = antiguedad;
 
         }
         public override string ToString()
         {
-            return $"{Codigo}, {Nombre}, {Ambiguedad}";
+            return $"Código: {Codigo} | Nombre: {Nombre} | Antiguedad: {Antiguedad}";
         }
     }
 }
